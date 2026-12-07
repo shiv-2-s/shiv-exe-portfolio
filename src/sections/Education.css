@@ -1,0 +1,258 @@
+
+.education-section {
+  position: relative;
+  padding: 110px 7%;
+  background: #080b16;
+  overflow: hidden;
+}
+
+.education-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.education-heading {
+  margin-bottom: 75px;
+}
+
+.section-code {
+  color: #00e5ff;
+  font-family: "Orbitron", sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.education-heading h2 {
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(28px, 5vw, 48px);
+  color: #f1f5f9;
+  margin: 20px 0;
+}
+
+.education-heading h2 span {
+  color: #00e5ff;
+  text-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+}
+
+.education-heading p {
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.timeline-group {
+  margin-bottom: 65px;
+}
+
+.timeline-group-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #00e5ff;
+  font-family: "Orbitron", sans-serif;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  margin-bottom: 35px;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 30px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    #00e5ff,
+    #7c3aed,
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
+}
+
+.timeline-entry {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -39px;
+  top: 25px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #00e5ff;
+  border-radius: 50%;
+  color: #00e5ff;
+  background: #080b16;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+  z-index: 2;
+}
+
+.timeline-card {
+  padding: 27px;
+  border: 1px solid rgba(0, 229, 255, 0.16);
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(17, 24, 39, 0.95),
+    rgba(15, 23, 42, 0.75)
+  );
+  transition: 0.3s ease;
+}
+
+.timeline-card:hover {
+  border-color: rgba(0, 229, 255, 0.65);
+  transform: translateX(6px);
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.08);
+}
+
+.timeline-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.timeline-type {
+  color: #00e5ff;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.timeline-status {
+  color: #a78bfa;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 6px 10px;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  border-radius: 20px;
+}
+
+.timeline-card h3 {
+  color: #f8fafc;
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.timeline-card h4 {
+  color: #00d9f5;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 17px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.timeline-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.timeline-card p {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.timeline-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 7px;
+  background: rgba(0, 229, 255, 0.06);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  color: #67e8f9;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.timeline-highlight svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .education-section {
+    padding: 80px 5%;
+  }
+
+  .timeline {
+    padding-left: 25px;
+  }
+
+  .timeline-marker {
+    left: -34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .timeline-card {
+    padding: 20px;
+  }
+
+  .timeline-card h3 {
+    font-size: 16px;
+  }
+
+  .timeline-card-top {
+    align-items: flex-start;
+  }
+
+  .timeline-meta {
+    flex-direction: column;
+    gap: 9px;
+  }
+}
+.timeline-certificate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 18px;
+  padding: 10px 15px;
+  color: #00e5ff;
+  background: rgba(0, 229, 255, 0.06);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.timeline-certificate-link:hover {
+  color: #ffffff;
+  background: rgba(0, 229, 255, 0.13);
+  border-color: #00e5ff;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.12);
+}
+
+.timeline-certificate-link svg {
+  transition: transform 0.25s ease;
+}
+
+.timeline-certificate-link:hover svg {
+  transform: translate(3px, -3px);
+}
