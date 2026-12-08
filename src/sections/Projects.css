@@ -1,4 +1,3 @@
-
 /* =================================
    PROJECT DATABASE
 ================================= */
@@ -7,8 +6,8 @@
   position: relative;
   width: 100%;
   padding: 110px 7%;
-  background: #070b13;
-  color: #e8faff;
+  background: var(--bg);
+  color: var(--heading);
   overflow: hidden;
 }
 
@@ -19,7 +18,7 @@
   height: 500px;
   top: 10%;
   right: -250px;
-  background: rgba(0, 225, 255, 0.06);
+  background: rgba(168, 116, 61, 0.084);
   filter: blur(120px);
   pointer-events: none;
 }
@@ -37,24 +36,24 @@
 }
 
 .section-kicker {
-  color: #00e5ff;
-  font-family: "Orbitron", sans-serif;
+  color: var(--accent);
+  font-family: var(--font);
   font-size: 12px;
   letter-spacing: 3px;
 }
 
 .projects-heading h2 {
   margin: 15px 0;
-  font-family: "Orbitron", sans-serif;
+  font-family: var(--font);
   font-size: clamp(30px, 5vw, 48px);
   font-weight: 800;
   letter-spacing: 2px;
-  color: #ffffff;
-  text-shadow: 0 0 18px rgba(0, 225, 255, 0.2);
+  color: var(--heading);
+  text-shadow: 0 0 18px rgba(168, 116, 61, 0.28);
 }
 
 .projects-heading p {
-  color: #8998a9;
+  color: var(--muted);
   font-size: 15px;
   line-height: 1.7;
 }
@@ -77,10 +76,10 @@
   padding: 22px 16px;
   background: linear-gradient(
     145deg,
-    rgba(15, 28, 43, 0.95),
-    rgba(7, 14, 25, 0.98)
+    rgba(255, 250, 240, 0.95),
+    rgba(255, 250, 240, 0.98)
   );
-  border: 1px solid rgba(0, 225, 255, 0.2);
+  border: 1px solid rgba(168, 116, 61, 0.28);
   border-radius: 12px;
 }
 
@@ -89,9 +88,9 @@
   align-items: center;
   gap: 10px;
   padding: 0 8px 20px;
-  border-bottom: 1px solid rgba(0, 225, 255, 0.15);
-  color: #00e5ff;
-  font-family: "Orbitron", sans-serif;
+  border-bottom: 1px solid rgba(168, 116, 61, 0.21);
+  color: var(--accent);
+  font-family: var(--font);
   font-size: 11px;
   letter-spacing: 1.5px;
 }
@@ -111,30 +110,30 @@
   padding: 16px 12px;
   border: 1px solid transparent;
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.025);
-  color: #a7b5c5;
+  background: rgba(168, 116, 61, 0.075);
+  color: var(--text);
   text-align: left;
   cursor: pointer;
   transition: 0.25s ease;
 }
 
 .project-list-item:hover {
-  background: rgba(0, 225, 255, 0.06);
-  border-color: rgba(0, 225, 255, 0.2);
-  color: #ffffff;
+  background: rgba(168, 116, 61, 0.084);
+  border-color: rgba(168, 116, 61, 0.28);
+  color: var(--heading);
 }
 
 .project-list-item.active {
-  background: rgba(0, 225, 255, 0.1);
-  border-color: rgba(0, 225, 255, 0.55);
-  color: #ffffff;
-  box-shadow: inset 3px 0 #00e5ff,
-    0 0 18px rgba(0, 225, 255, 0.07);
+  background: rgba(168, 116, 61, 0.14);
+  border-color: rgba(168, 116, 61, 0.55);
+  color: var(--heading);
+  box-shadow: inset 3px 0 var(--accent),
+    0 0 18px rgba(168, 116, 61, 0.098);
 }
 
 .project-number {
-  color: #00e5ff;
-  font-family: "Orbitron", sans-serif;
+  color: var(--accent);
+  font-family: var(--font);
   font-size: 13px;
 }
 
@@ -152,8 +151,8 @@
 }
 
 .project-list-info small {
-  color: #728398;
-  font-size: 9px;
+  color: var(--muted);
+  font-size: 11px;
   letter-spacing: 1px;
 }
 
@@ -163,27 +162,20 @@
   gap: 9px;
   margin-top: auto;
   padding: 25px 8px 5px;
-  color: #74899b;
-  font-family: "Orbitron", sans-serif;
-  font-size: 9px;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 11px;
   letter-spacing: 1.5px;
 }
 
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #00e5a0;
-  box-shadow: 0 0 10px #00e5a0;
-}
 
 /* PROJECT DETAILS */
 
 .project-details {
   min-width: 0;
   padding: 25px;
-  background: rgba(12, 21, 34, 0.82);
-  border: 1px solid rgba(0, 225, 255, 0.16);
+  background: rgba(255, 250, 240, 0.82);
+  border: 1px solid rgba(168, 116, 61, 0.224);
   border-radius: 12px;
 }
 
@@ -197,9 +189,9 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 20px;
-  color: #00e5ff;
-  font-family: "Orbitron", sans-serif;
-  font-size: 10px;
+  color: var(--accent);
+  font-family: var(--font);
+  font-size: 11px;
   letter-spacing: 1px;
 }
 
@@ -210,7 +202,7 @@
 }
 
 .project-topline span:last-child {
-  color: #65788e;
+  color: var(--muted);
 }
 
 /* COVER IMAGE */
@@ -221,8 +213,8 @@
   height: 330px;
   overflow: hidden;
   border-radius: 8px;
-  background: #101c2b;
-  border: 1px solid rgba(0, 225, 255, 0.18);
+  background: var(--surface);
+  border: 1px solid rgba(168, 116, 61, 0.252);
 }
 
 .project-cover img {
@@ -247,25 +239,25 @@
   padding: 25px;
   background: linear-gradient(
     to top,
-    rgba(3, 8, 17, 0.95),
-    rgba(3, 8, 17, 0.35) 45%,
+    rgba(52, 29, 12, 0.95),
+    rgba(52, 29, 12, 0.35) 45%,
     transparent
   );
 }
 
 .cover-overlay span {
-  color: #00e5ff;
-  font-family: "Orbitron", sans-serif;
-  font-size: 9px;
+  color: var(--accent);
+  font-family: var(--font);
+  font-size: 11px;
   letter-spacing: 2px;
 }
 
 .cover-overlay h3 {
   margin: 10px 0 0;
-  font-family: "Orbitron", sans-serif;
+  font-family: var(--font);
   font-size: clamp(17px, 2.5vw, 25px);
   letter-spacing: 1px;
-  color: #ffffff;
+  color: var(--heading);
 }
 
 /* DESCRIPTION */
@@ -279,22 +271,22 @@
   align-items: center;
   gap: 9px;
   margin-bottom: 13px;
-  color: #00e5ff;
-  font-family: "Orbitron", sans-serif;
-  font-size: 10px;
+  color: var(--accent);
+  font-family: var(--font);
+  font-size: 11px;
   letter-spacing: 1.5px;
 }
 
 .project-description h3 {
   margin: 0 0 12px;
-  color: #ffffff;
+  color: var(--heading);
   font-size: 21px;
 }
 
 .project-description p {
   max-width: 850px;
   margin: 0;
-  color: #9baabd;
+  color: var(--text);
   font-size: 13px;
   line-height: 1.9;
 }
@@ -307,7 +299,7 @@
   gap: 30px;
   margin-top: 30px;
   padding-top: 25px;
-  border-top: 1px solid rgba(0, 225, 255, 0.13);
+  border-top: 1px solid rgba(168, 116, 61, 0.182);
 }
 
 .project-info-block {
@@ -322,11 +314,11 @@
 
 .technology-tags span {
   padding: 8px 11px;
-  border: 1px solid rgba(0, 225, 255, 0.23);
+  border: 1px solid rgba(168, 116, 61, 0.322);
   border-radius: 4px;
-  background: rgba(0, 225, 255, 0.05);
-  color: #b9eefa;
-  font-size: 10px;
+  background: rgba(168, 116, 61, 0.07);
+  color: var(--text);
+  font-size: 11px;
 }
 
 .project-features {
@@ -335,13 +327,13 @@
   gap: 11px;
   margin: 0;
   padding-left: 17px;
-  color: #9baabd;
+  color: var(--text);
   font-size: 12px;
   line-height: 1.5;
 }
 
 .project-features li::marker {
-  color: #00e5ff;
+  color: var(--accent);
 }
 
 /* GALLERY */
@@ -349,7 +341,7 @@
 .project-gallery-section {
   margin-top: 32px;
   padding-top: 25px;
-  border-top: 1px solid rgba(0, 225, 255, 0.13);
+  border-top: 1px solid rgba(168, 116, 61, 0.182);
 }
 
 .project-gallery {
@@ -361,9 +353,9 @@
 .gallery-item {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid rgba(0, 225, 255, 0.16);
+  border: 1px solid rgba(168, 116, 61, 0.224);
   border-radius: 7px;
-  background: #0b1523;
+  background: var(--surface);
 }
 
 .gallery-item img {
@@ -381,8 +373,8 @@
 .gallery-item span {
   display: block;
   padding: 11px;
-  color: #91a5b8;
-  font-size: 10px;
+  color: var(--text);
+  font-size: 11px;
 }
 
 /* RESPONSIVE DESIGN */
@@ -432,10 +424,68 @@
   }
 
   .project-topline {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .project-description h3 {
     font-size: 18px;
   }
+}
+
+/* Warm theme */
+.project-sidebar,
+.project-details {
+  border: 5px solid var(--accent-dark);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.projects-section {
+  background: rgba(176, 124, 66, 0.07);
+}
+
+.projects-heading h2 {
+  text-shadow: none;
+}
+
+.project-list-item:hover {
+  transform: translateX(5px);
+  color: var(--heading);
+}
+
+.project-list-item.active {
+  color: var(--heading);
+}
+
+.project-cover {
+  border: 8px solid var(--accent-light);
+  background: var(--accent-light);
+}
+
+.cover-overlay span {
+  color: #f5d9b0;
+}
+
+.cover-overlay h3 {
+  color: #fff8ea;
+}
+
+.gallery-item {
+  border: 4px solid var(--accent-dark);
+  transition: translate 0.3s, box-shadow 0.3s;
+}
+
+.gallery-item:hover {
+  translate: 0 -6px;
+  box-shadow: var(--shadow);
+}
+
+.technology-tags span {
+  color: var(--heading);
+  transition: 0.2s;
+}
+
+.technology-tags span:hover {
+  background: var(--accent);
+  color: var(--on-accent);
 }

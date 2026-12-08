@@ -90,7 +90,7 @@ function About() {
               <div>
                 <span>BACKGROUND</span>
                 <h4>Bachelor of Computer Applications</h4>
-                <p>CGPA: 9.67 / 10</p>
+                <p>Yenepoya Institute of Arts, Science, Commerce and Management</p>
               </div>
             </div>
 
