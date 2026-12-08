@@ -33,7 +33,7 @@ const education = [
     location: "Mangalore, Karnataka",
     description:
       "Built a strong foundation in programming, computer science and application development.",
-    achievement: "9.67 / 10 CGPA",
+    
     status: "COMPLETED",
   },
 ];
