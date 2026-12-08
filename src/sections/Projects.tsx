@@ -33,17 +33,17 @@ const projects: Project[] = [
     subtitle: "Collaborative AR Model Sharing",
     description:
       "An augmented reality prototype designed to let users view and share 3D models in a physical environment. The project explores QR-based access, AR model placement and host-client communication using Unity and Mirror Networking.",
-    image: "/images/projects/ar-main.jpg",
-    gallery: [
-      {
-        image: "/images/projects/ar-main.jpg",
-        label: "Host and client demonstration",
-      },
-      {
-        image: "/images/projects/ar-demo.jpg",
-        label: "Additional AR prototype",
-      },
-    ],
+    image: `${import.meta.env.BASE_URL}images/projects/ar-main.jpg`,
+gallery: [
+  {
+    image: `${import.meta.env.BASE_URL}images/projects/ar-main.jpg`,
+    label: "Host and client demonstration",
+  },
+  {
+    image: `${import.meta.env.BASE_URL}images/projects/ar-demo.jpg`,
+    label: "Additional AR prototype",
+  },
+],
     technologies: [
       "Unity",
       "C#",
@@ -66,14 +66,14 @@ const projects: Project[] = [
     subtitle: "2D Haunted Platformer",
     description:
       "A 2D platformer developed in Unity where players navigate haunted environments, avoid enemies and progress through multiple levels. The game includes checkpoints, health management and mobile controls.",
-    image: "/images/projects/haunted-gameplay.jpg",
+    image: `${import.meta.env.BASE_URL}images/projects/haunted-gameplay.jpg`,
     gallery: [
       {
-        image: "/images/projects/haunted-gameplay.jpg",
+        image: `${import.meta.env.BASE_URL}images/projects/haunted-gameplay.jpg`,
         label: "Gameplay",
       },
       {
-        image: "/images/projects/haunted-menu.jpg",
+        image: `${import.meta.env.BASE_URL}images/projects/haunted-menu.jpg`,
         label: "Main menu",
       },
     ],
