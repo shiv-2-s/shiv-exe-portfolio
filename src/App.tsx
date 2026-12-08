@@ -178,7 +178,11 @@ function App() {
               <ArrowUpRight size={18} />
             </a>
 
-            <a href="/resume.pdf" className="btn-secondary" download>
+          <a
+  href={`${import.meta.env.BASE_URL}resume.pdf`}
+  className="btn-secondary"
+  download
+>
               <Download size={17} />
               DOWNLOAD RESUME
             </a>

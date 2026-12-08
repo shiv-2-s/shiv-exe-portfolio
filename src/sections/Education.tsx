@@ -50,7 +50,7 @@ const experience = [
       "Worked on Augmented Reality and Virtual Reality development, exploring immersive applications and interactive 3D experiences.",
     project: "AR Shared Display Space with QR Code Access",
     status: "INTERNSHIP",
-    certificateLink: "/images/certificates/internship-completion.webp",
+    certificateLink: `${import.meta.env.BASE_URL}images/certificates/internship-completion.webp`
   },
 ];
 
