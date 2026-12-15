@@ -1,118 +1,184 @@
-
 import { motion } from "framer-motion";
 import {
-  GraduationCap,
+  ArrowUpRight,
   CodeXml,
-  Lightbulb,
+  Cpu,
+  Gamepad2,
+  GraduationCap,
+  Layers,
   Terminal,
 } from "lucide-react";
+import profilePhoto from "../assets/profile.png";
+import { PROFILE } from "../data/portfolioData";
 
-function About() {
+const PILLARS = [
+  {
+    icon: Gamepad2,
+    code: "01",
+    title: "GAMEPLAY & LEVEL SYSTEMS",
+    desc: "Designing responsive player controls, enemy AI states, checkpoints, and 2D/3D game loops in Unity & C#.",
+  },
+  {
+    icon: Layers,
+    code: "02",
+    title: "SPATIAL & AR EXPERIENCES",
+    desc: "Building multi-device augmented reality spaces with QR model loading and real-time host-client synchronization.",
+  },
+  {
+    icon: Cpu,
+    code: "03",
+    title: "SOFTWARE ENGINEERING",
+    desc: "Combining MCA computer science foundations with clean OOP architecture, databases, and interactive web UI.",
+  },
+];
+
+const FOCUS_TAGS = [
+  "UNITY 2D / 3D",
+  "C# GAMEPLAY",
+  "AR FOUNDATION",
+  "MIRROR NETWORKING",
+  "UI / UX SYSTEMS",
+];
+
+export default function About() {
   return (
-    <section className="about-section" id="about">
-
-      <motion.div
-        className="about-container"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
-      >
-
-        {/* Section heading */}
-        <div className="section-heading">
-          <span className="section-number">01 / IDENTITY DATABASE</span>
-          <h2>
-            ABOUT <span className="accent">ME</span>
-          </h2>
-          <p>GET TO KNOW THE DEVELOPER BEHIND THE CODE.</p>
+    <section className="editorial-section" id="about">
+      <div className="section-shell">
+        <div className="section-header-row">
+          <div>
+            <span className="section-kicker">01 // PLAYER PROFILE</span>
+            <h2 className="section-title">
+              ABOUT <span className="text-red">THE DEV</span>
+            </h2>
+          </div>
+          <p className="section-lead">
+            Building playable worlds, spatial AR tools, and interactive software
+            from concept to compiled build.
+          </p>
         </div>
 
-        <div className="about-grid">
-
-          {/* Main description */}
-          <div className="about-description">
-
-            <div className="about-tag">
-              <Terminal size={16} />
-              USER_PROFILE.txt
+        <div className="about-editorial-grid">
+          {/* Left dark dossier card */}
+          <motion.aside
+            className="player-dossier-card"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="dossier-topbar">
+              <span>
+                <Terminal size={14} /> PLAYER_01.EXE
+              </span>
+              <span className="dossier-live-badge">ACTIVE</span>
             </div>
 
-            <h3>
-              Hello! I'm <span className="accent">Shiv Nandh Sunil.</span>
-            </h3>
-
-            <p>
-              I'm a postgraduate student pursuing Master of Computer
-              Applications (MCA), with a strong interest in technology
-              and software development.
-            </p>
-
-            <p>
-              My journey in computer applications has allowed me to
-              explore programming, application development, game
-              development and emerging technologies.
-            </p>
-
-            <p>
-              I enjoy turning ideas into functional digital experiences
-              and continuously learning new technologies. My goal is
-              to grow as a software developer while combining technical
-              knowledge with creativity and problem-solving.
-            </p>
-
-            <div className="about-interests">
-              <span>SOFTWARE DEVELOPMENT</span>
-              <span>GAME DEVELOPMENT</span>
-              <span>AR / VR TECHNOLOGY</span>
-            </div>
-
-          </div>
-
-          {/* Information cards */}
-          <div className="about-cards">
-
-            <div className="about-card">
-              <div className="about-card-icon">
-                <GraduationCap size={24} />
+            <div className="dossier-portrait-frame">
+              <img src={profilePhoto} alt={PROFILE.fullName} />
+              <div className="dossier-portrait-tag">
+                <span>SHIV NANDH SUNIL</span>
+                <small>GAME &amp; AR DEVELOPER</small>
               </div>
+            </div>
+
+            <div className="dossier-stats-grid">
               <div>
                 <span>EDUCATION</span>
-                <h4>Master of Computer Applications</h4>
-                <p>Rajagiri College of Social Sciences</p>
-              </div>
-            </div>
-
-            <div className="about-card">
-              <div className="about-card-icon">
-                <CodeXml size={24} />
+                <strong>MCA (2026–2028)</strong>
               </div>
               <div>
-                <span>BACKGROUND</span>
-                <h4>Bachelor of Computer Applications</h4>
-                <p>Yenepoya Institute of Arts, Science, Commerce and Management</p>
-              </div>
-            </div>
-
-            <div className="about-card">
-              <div className="about-card-icon">
-                <Lightbulb size={24} />
+                <span>PRIMARY ENGINE</span>
+                <strong>Unity · C#</strong>
               </div>
               <div>
-                <span>CORE INTEREST</span>
-                <h4>Technology & Innovation</h4>
-                <p>Building and exploring digital solutions</p>
+                <span>FOCUS</span>
+                <strong>Game &amp; AR Dev</strong>
+              </div>
+              <div>
+                <span>LOCATION</span>
+                <strong>Kerala, India</strong>
               </div>
             </div>
 
-          </div>
+            <div className="dossier-links">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noreferrer"
+                className="dossier-link-btn"
+              >
+                <CodeXml size={15} />
+                <span>GITHUB</span>
+                <ArrowUpRight size={14} />
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="dossier-link-btn"
+              >
+                <GraduationCap size={15} />
+                <span>LINKEDIN</span>
+                <ArrowUpRight size={14} />
+              </a>
+            </div>
+          </motion.aside>
 
+          {/* Right narrative + pillars */}
+          <motion.div
+            className="about-narrative-col"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+          >
+            <div className="about-statement-box">
+              <span className="statement-label">DEV BIO // ORIGIN STORY</span>
+              <h3>
+                Turning curiosity in <span className="text-red">game mechanics</span>{" "}
+                &amp; <span className="text-red">augmented reality</span> into
+                playable digital experiences.
+              </h3>
+              <p>
+                I&apos;m Shiv Nandh Sunil, a postgraduate MCA student at Rajagiri
+                College of Social Sciences with a BCA foundation from Yenepoya.
+                My passion lies at the intersection of game development, spatial
+                AR/VR systems, and clean software architecture.
+              </p>
+              <p>
+                Whether crafting enemy chase logic and checkpoint progression for
+                mobile 2D platformers in Unity or prototyping networked
+                cross-device AR displays during my internship at TCE, I love
+                iterating on mechanics that feel responsive, intuitive, and alive.
+              </p>
+
+              <div className="about-tag-strip">
+                {FOCUS_TAGS.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="about-pillars-grid">
+              {PILLARS.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div key={pillar.code} className="pillar-card">
+                    <div className="pillar-top">
+                      <span className="pillar-icon">
+                        <Icon size={18} />
+                      </span>
+                      <span className="pillar-code">{pillar.code}</span>
+                    </div>
+                    <h4>{pillar.title}</h4>
+                    <p>{pillar.desc}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
-
-      </motion.div>
-
+      </div>
     </section>
   );
 }
-
-export default About;

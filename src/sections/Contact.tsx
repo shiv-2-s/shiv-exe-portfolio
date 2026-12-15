@@ -1,37 +1,37 @@
-
 import { useRef, useState } from "react";
+import type { FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import {
+  ArrowUpRight,
   Code2,
-  Users,
   Mail,
   Send,
-  ArrowUpRight,
   Terminal,
+  Users,
 } from "lucide-react";
-import "./Contact.css";
+import { PROFILE } from "../data/portfolioData";
 
-const contacts = [
+const CHANNELS = [
   {
-    name: "GitHub",
-    detail: "Explore my projects",
+    name: "GITHUB",
+    detail: "Source code & prototypes",
     value: "github.com/shiv-2-s",
-    link: "https://github.com/shiv-2-s",
+    link: PROFILE.github,
     icon: Code2,
   },
   {
-    name: "LinkedIn",
+    name: "LINKEDIN",
     detail: "Connect professionally",
-    value: "shivnandh-sunil",
-    link: "https://www.linkedin.com/in/shivnandh-sunil/",
+    value: "in/shivnandh-sunil",
+    link: PROFILE.linkedin,
     icon: Users,
   },
   {
-    name: "Email",
-    detail: "Send me an email",
-    value: "shivnandhsunil2020@gmail.com",
-    link: "mailto:shivnandhsunil2020@gmail.com",
+    name: "EMAIL",
+    detail: "Direct inbox",
+    value: PROFILE.email,
+    link: `mailto:${PROFILE.email}`,
     icon: Mail,
   },
 ];
@@ -42,16 +42,12 @@ const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
 export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
-
   const [isSending, setIsSending] = useState(false);
   const [feedback, setFeedback] = useState("");
-  const [feedbackType, setFeedbackType] = useState<
-    "success" | "error" | ""
-  >("");
+  const [feedbackType, setFeedbackType] = useState<"success" | "error" | "">("");
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
     if (!formRef.current || isSending) return;
 
     if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
@@ -65,21 +61,16 @@ export default function Contact() {
     setFeedbackType("");
 
     try {
-      await emailjs.sendForm(
-        SERVICE_ID,
-        TEMPLATE_ID,
-        formRef.current,
-        {
-          publicKey: PUBLIC_KEY,
-        }
-      );
+      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, {
+        publicKey: PUBLIC_KEY,
+      });
 
       setFeedback("MESSAGE TRANSMITTED SUCCESSFULLY. Thank you for reaching out!");
       setFeedbackType("success");
       formRef.current.reset();
     } catch (error) {
       console.error("EmailJS error:", error);
-      setFeedback("TRANSMISSION FAILED. Please try again or contact me directly.");
+      setFeedback("TRANSMISSION FAILED. Please try again or email me directly.");
       setFeedbackType("error");
     } finally {
       setIsSending(false);
@@ -87,117 +78,123 @@ export default function Contact() {
   };
 
   return (
-    <section className="contact-section" id="contact">
-      <div className="contact-container">
-
-        <div className="contact-heading">
-          <span className="contact-code">
-            // 06 — ESTABLISH CONNECTION
-          </span>
-
-          <h2>
-            LET'S <span>CONNECT.</span>
-          </h2>
-
-          <p>
-            Have a project, opportunity or interesting idea?
-            Let's build something meaningful together.
+    <section className="editorial-section contact-dark-band" id="contact">
+      <div className="section-shell">
+        <div className="section-header-row">
+          <div>
+            <span className="section-kicker kicker-on-dark">
+              06 // CO-OP &amp; COLLABORATION
+            </span>
+            <h2 className="section-title title-on-dark">
+              LET&apos;S <span className="text-red">BUILD TOGETHER</span>
+            </h2>
+          </div>
+          <p className="section-lead lead-on-dark">
+            Open to game development projects, AR/VR experiments, internships,
+            and software engineering roles.
           </p>
         </div>
 
-        <div className="contact-layout">
-
-          <div className="contact-info">
-            <h3>COMMUNICATION CHANNELS</h3>
-
-            {contacts.map((item, index) => {
+        <div className="contact-editorial-grid">
+          <div className="contact-channels-col">
+            {CHANNELS.map((item, idx) => {
               const Icon = item.icon;
-
               return (
                 <motion.a
                   key={item.name}
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="contact-card"
-                  initial={{ opacity: 0, x: -25 }}
+                  className="contact-channel-card"
+                  initial={{ opacity: 0, x: -16 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.15 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.4, delay: idx * 0.08 }}
                 >
-                  <div className="contact-icon">
-                    <Icon size={22} />
+                  <span className="channel-icon-box">
+                    <Icon size={20} />
+                  </span>
+                  <div className="channel-text">
+                    <small>{item.name}</small>
+                    <strong>{item.value}</strong>
+                    <span>{item.detail}</span>
                   </div>
-
-                  <div className="contact-details">
-                    <h4>{item.name}</h4>
-                    <p>{item.detail}</p>
-                    <span>{item.value}</span>
-                  </div>
-
-                  <ArrowUpRight
-                    className="contact-arrow"
-                    size={19}
-                  />
+                  <ArrowUpRight size={18} className="channel-arrow" />
                 </motion.a>
               );
             })}
+
+            <div className="contact-availability-card">
+              <span className="avail-dot" aria-hidden="true" />
+              <div>
+                <strong>STATUS: AVAILABLE FOR COLLABORATION</strong>
+                <p>Unity · C# · AR Foundation · React</p>
+              </div>
+            </div>
           </div>
 
-          <div className="contact-form-wrapper">
-            <div className="form-heading">
-              <Terminal size={20} />
-              <h3>MESSAGE TERMINAL</h3>
+          <div className="contact-terminal-card">
+            <div className="terminal-topbar">
+              <span>
+                <Terminal size={16} /> MESSAGE_TERMINAL.SH
+              </span>
+              <span className="terminal-online">ONLINE</span>
             </div>
-
-            <p className="form-status">
-              SYSTEM STATUS: <span>ONLINE</span>
-            </p>
 
             <form
               ref={formRef}
-              className="contact-form"
+              className="terminal-form"
               onSubmit={handleSubmit}
             >
-              <label htmlFor="contact-name">YOUR NAME</label>
-              <input
-                id="contact-name"
-                type="text"
-                name="from_name"
-                placeholder="Enter your name..."
-                required
-              />
+              <div className="terminal-field-row">
+                <div className="terminal-field">
+                  <label htmlFor="contact-name">YOUR NAME</label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="from_name"
+                    placeholder="Enter your name"
+                    required
+                  />
+                </div>
 
-              <label htmlFor="contact-email">EMAIL ADDRESS</label>
-              <input
-                id="contact-email"
-                type="email"
-                name="from_email"
-                placeholder="Enter your email..."
-                required
-              />
+                <div className="terminal-field">
+                  <label htmlFor="contact-email">EMAIL ADDRESS</label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="from_email"
+                    placeholder="you@example.com"
+                    required
+                  />
+                </div>
+              </div>
 
-              <label htmlFor="contact-subject">SUBJECT</label>
-              <input
-                id="contact-subject"
-                type="text"
-                name="subject"
-                placeholder="What's this about?"
-                required
-              />
+              <div className="terminal-field">
+                <label htmlFor="contact-subject">SUBJECT</label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  name="subject"
+                  placeholder="Game dev collab, internship, or inquiry"
+                  required
+                />
+              </div>
 
-              <label htmlFor="contact-message">MESSAGE</label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={5}
-                placeholder="Type your message..."
-                required
-              />
+              <div className="terminal-field">
+                <label htmlFor="contact-message">MESSAGE</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  placeholder="Tell me about your project or idea..."
+                  required
+                />
+              </div>
 
               {feedback && (
                 <p
-                  className={`form-feedback ${feedbackType}`}
+                  className={`terminal-feedback ${feedbackType}`}
                   role="status"
                   aria-live="polite"
                 >
@@ -205,21 +202,27 @@ export default function Contact() {
                 </p>
               )}
 
-              <button type="submit" disabled={isSending}>
-                <Send size={17} />
-                {isSending ? "TRANSMITTING..." : "TRANSMIT MESSAGE"}
+              <button
+                type="submit"
+                disabled={isSending}
+                className="terminal-submit-btn"
+              >
+                <Send size={16} />
+                <span>
+                  {isSending ? "TRANSMITTING..." : "TRANSMIT MESSAGE"}
+                </span>
               </button>
             </form>
           </div>
-
         </div>
 
-        <div className="contact-footer">
-          <span>SHIV.EXE</span>
-          <p>DESIGNED & DEVELOPED BY SHIV NANDH SUNIL</p>
-          <span>END OF TRANSMISSION_</span>
-        </div>
-
+        <footer className="editorial-footer">
+          <span className="footer-brand">
+            SHIV<span className="text-red">.EXE</span>
+          </span>
+          <p>DESIGNED &amp; BUILT BY SHIV NANDH SUNIL · GAME &amp; AR DEVELOPER</p>
+          <span>© 2026</span>
+        </footer>
       </div>
     </section>
   );

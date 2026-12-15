@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/shiv-exe-portfolio/',
+  base: process.env.VERCEL ? '/' : '/shiv-exe-portfolio/',
 })

@@ -1,226 +1,195 @@
-
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
-  Code2,
+  CheckCircle2,
   Cpu,
   Gamepad2,
   Layers3,
-  ScanLine,
+  MonitorSmartphone,
 } from "lucide-react";
-import "./Projects.css";
+import { PROJECTS } from "../data/portfolioData";
+import type { ProjectItem } from "../data/portfolioData";
 
-type Project = {
-  id: string;
-  number: string;
-  title: string;
-  category: string;
-  subtitle: string;
-  description: string;
-  image: string;
-  gallery: { image: string; label: string }[];
-  technologies: string[];
-  features: string[];
-};
-
-const projects: Project[] = [
-  {
-    id: "ar",
-    number: "01",
-    title: "AR SHARED DISPLAY SPACE",
-    category: "AUGMENTED REALITY",
-    subtitle: "Collaborative AR Model Sharing",
-    description:
-      "An augmented reality prototype designed to let users view and share 3D models in a physical environment. The project explores QR-based access, AR model placement and host-client communication using Unity and Mirror Networking.",
-    image: `${import.meta.env.BASE_URL}images/projects/ar-main.jpg`,
-gallery: [
-  {
-    image: `${import.meta.env.BASE_URL}images/projects/ar-main.jpg`,
-    label: "Host and client demonstration",
-  },
-  {
-    image: `${import.meta.env.BASE_URL}images/projects/ar-demo.jpg`,
-    label: "Additional AR prototype",
-  },
-],
-    technologies: [
-      "Unity",
-      "C#",
-      "AR Foundation",
-      "Mirror Networking",
-      "ZXing QR",
-    ],
-    features: [
-      "QR-code-based model access",
-      "AR 3D model placement",
-      "Host-client connection prototype",
-      "Cross-device AR experimentation",
-    ],
-  },
-  {
-    id: "haunted",
-    number: "02",
-    title: "HAUNTED ESCAPE",
-    category: "GAME DEVELOPMENT",
-    subtitle: "2D Haunted Platformer",
-    description:
-      "A 2D platformer developed in Unity where players navigate haunted environments, avoid enemies and progress through multiple levels. The game includes checkpoints, health management and mobile controls.",
-    image: `${import.meta.env.BASE_URL}images/projects/haunted-gameplay.jpg`,
-    gallery: [
-      {
-        image: `${import.meta.env.BASE_URL}images/projects/haunted-gameplay.jpg`,
-        label: "Gameplay",
-      },
-      {
-        image: `${import.meta.env.BASE_URL}images/projects/haunted-menu.jpg`,
-        label: "Main menu",
-      },
-    ],
-    technologies: [
-      "Unity",
-      "C#",
-      "2D Game Development",
-      "Android",
-    ],
-    features: [
-      "Multiple playable levels",
-      "Enemy chase and attack behaviour",
-      "Health and lives system",
-      "Checkpoint and progression system",
-      "Mobile touch controls",
-    ],
-  },
-];
+type FilterOption = "all" | "game" | "ar";
 
 export default function Projects() {
-  const [activeProject, setActiveProject] = useState(projects[0]);
+  const [filter, setFilter] = useState<FilterOption>("all");
+  const [selectedId, setSelectedId] = useState<string>(PROJECTS[0].id);
+  const [galleryIndex, setGalleryIndex] = useState<Record<string, number>>({});
+
+  const visibleProjects = PROJECTS.filter((p) =>
+    filter === "all" ? true : p.filterKey === filter
+  );
+
+  const activeProject: ProjectItem =
+    visibleProjects.find((p) => p.id === selectedId) ?? visibleProjects[0];
+
+  const activeImgIdx = galleryIndex[activeProject.id] ?? 0;
+  const activeGalleryItem =
+    activeProject.gallery[activeImgIdx] ?? activeProject.gallery[0];
+
+  const handleSelectProject = (id: string) => {
+    setSelectedId(id);
+  };
+
+  const handleSelectGallery = (projectId: string, idx: number) => {
+    setGalleryIndex((prev) => ({ ...prev, [projectId]: idx }));
+  };
 
   return (
-    <section className="projects-section" id="projects">
-      <div className="projects-container">
-
-        <div className="projects-heading">
-          <span className="section-kicker">// PROJECT ARCHIVE</span>
-          <h2>PROJECT DATABASE</h2>
-          <p>
-            A collection of experiments, applications and interactive
-            experiences.
-          </p>
-        </div>
-
-        <div className="projects-layout">
-
-          <aside className="project-sidebar">
-            <div className="sidebar-header">
-              <Layers3 size={17} />
-              <span>PROJECT DIRECTORY</span>
-            </div>
-
-            <div className="project-list">
-              {projects.map((project) => (
-                <button
-                  key={project.id}
-                  className={`project-list-item ${
-                    activeProject.id === project.id ? "active" : ""
-                  }`}
-                  onClick={() => setActiveProject(project)}
-                >
-                  <span className="project-number">{project.number}</span>
-                  <span className="project-list-info">
-                    <strong>{project.title}</strong>
-                    <small>{project.category}</small>
-                  </span>
-                  <ArrowUpRight size={17} />
-                </button>
-              ))}
-            </div>
-
-            <div className="directory-footer">
-              <span className="status-dot" />
-              DATABASE ONLINE
-            </div>
-          </aside>
-
-          <div className="project-details">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeProject.id}
-                className="project-content"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
-              >
-                <div className="project-topline">
-                  <span>
-                    <ScanLine size={15} />
-                    {activeProject.category}
-                  </span>
-                  <span>PROJECT_{activeProject.number}</span>
-                </div>
-
-                <div className="project-cover">
-                  <img
-                    src={activeProject.image}
-                    alt={activeProject.title}
-                  />
-                  <div className="cover-overlay">
-                    <span>FEATURED PROJECT</span>
-                    <h3>{activeProject.title}</h3>
-                  </div>
-                </div>
-
-                <div className="project-description">
-                  <span className="detail-label">PROJECT OVERVIEW</span>
-                  <h3>{activeProject.subtitle}</h3>
-                  <p>{activeProject.description}</p>
-                </div>
-
-                <div className="project-info-grid">
-                  <div className="project-info-block">
-                    <div className="detail-label">
-                      <Code2 size={15} /> TECHNOLOGY STACK
-                    </div>
-                    <div className="technology-tags">
-                      {activeProject.technologies.map((tech) => (
-                        <span key={tech}>{tech}</span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="project-info-block">
-                    <div className="detail-label">
-                      <Cpu size={15} /> CORE FEATURES
-                    </div>
-                    <ul className="project-features">
-                      {activeProject.features.map((feature) => (
-                        <li key={feature}>{feature}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="project-gallery-section">
-                  <div className="detail-label">
-                    <Gamepad2 size={15} /> PROJECT GALLERY
-                  </div>
-
-                  <div className="project-gallery">
-                    {activeProject.gallery.map((item) => (
-                      <div className="gallery-item" key={item.image}>
-                        <img src={item.image} alt={item.label} />
-                        <span>{item.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-              </motion.div>
-            </AnimatePresence>
+    <section className="editorial-section" id="projects">
+      <div className="section-shell">
+        <div className="section-header-row">
+          <div>
+            <span className="section-kicker">03 // FEATURED BUILDS</span>
+            <h2 className="section-title">
+              QUESTS &amp; <span className="text-red">PROJECTS</span>
+            </h2>
           </div>
 
+          <div className="project-filter-bar" role="tablist" aria-label="Filter projects">
+            {(
+              [
+                { key: "all", label: "ALL BUILDS" },
+                { key: "game", label: "GAME DEV" },
+                { key: "ar", label: "AR / XR" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={filter === tab.key}
+                onClick={() => setFilter(tab.key)}
+                className={`filter-pill ${filter === tab.key ? "is-active" : ""}`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
+
+        {/* Selector Cards Row */}
+        <div className="project-selector-row">
+          {visibleProjects.map((proj) => {
+            const isActive = proj.id === activeProject.id;
+            return (
+              <button
+                key={proj.id}
+                type="button"
+                onClick={() => handleSelectProject(proj.id)}
+                className={`project-select-card ${isActive ? "is-active" : ""}`}
+              >
+                <div className="project-select-top">
+                  <span className="project-select-num">{proj.number}</span>
+                  <span className="project-select-cat">{proj.category}</span>
+                  <ArrowUpRight size={17} />
+                </div>
+                <h3>{proj.title}</h3>
+                <p>{proj.subtitle}</p>
+                <div className="project-select-meta">
+                  <span>{proj.engine}</span>
+                  <span>{proj.platform}</span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Spotlight Detail Stage */}
+        <AnimatePresence mode="wait">
+          <motion.article
+            key={activeProject.id}
+            className="project-spotlight"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25 }}
+          >
+            {/* Visual Media Column */}
+            <div className="spotlight-media-col">
+              <div className="spotlight-frame">
+                <img
+                  src={activeGalleryItem.image}
+                  alt={`${activeProject.title} — ${activeGalleryItem.label}`}
+                />
+                <div className="spotlight-frame-badge">
+                  <span>{activeProject.year}</span>
+                  <span>{activeGalleryItem.label}</span>
+                </div>
+              </div>
+
+              <div className="spotlight-thumbs">
+                {activeProject.gallery.map((item, idx) => (
+                  <button
+                    key={item.image}
+                    type="button"
+                    onClick={() => handleSelectGallery(activeProject.id, idx)}
+                    className={`spotlight-thumb-btn ${
+                      idx === activeImgIdx ? "is-active" : ""
+                    }`}
+                  >
+                    <img src={item.image} alt={item.label} />
+                    <span>{item.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Specs & Mechanics Column */}
+            <div className="spotlight-info-col">
+              <div className="spotlight-header">
+                <div className="spotlight-kicker">
+                  <Gamepad2 size={15} />
+                  <span>
+                    BUILD_{activeProject.number} // {activeProject.category}
+                  </span>
+                </div>
+                <h3>{activeProject.title}</h3>
+                <p className="spotlight-subtitle">{activeProject.subtitle}</p>
+              </div>
+
+              <p className="spotlight-desc">{activeProject.description}</p>
+
+              <div className="spotlight-specs-bar">
+                <div>
+                  <Cpu size={14} />
+                  <span>ENGINE:</span>
+                  <strong>{activeProject.engine}</strong>
+                </div>
+                <div>
+                  <MonitorSmartphone size={14} />
+                  <span>PLATFORM:</span>
+                  <strong>{activeProject.platform}</strong>
+                </div>
+              </div>
+
+              <div className="spotlight-block">
+                <span className="spotlight-block-label">
+                  <Layers3 size={14} /> GAMEPLAY &amp; SYSTEM MECHANICS
+                </span>
+                <ul className="spotlight-mechanics-list">
+                  {activeProject.mechanics.map((feat) => (
+                    <li key={feat}>
+                      <CheckCircle2 size={15} />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="spotlight-block">
+                <span className="spotlight-block-label">TECH STACK</span>
+                <div className="spotlight-tech-pills">
+                  {activeProject.technologies.map((tech) => (
+                    <span key={tech}>{tech}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.article>
+        </AnimatePresence>
       </div>
     </section>
   );
