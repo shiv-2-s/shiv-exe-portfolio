@@ -42,7 +42,6 @@ export default function Projects() {
       <div className="section-shell">
         <div className="section-header-row">
           <div>
-            <span className="section-kicker">03 // FEATURED BUILDS</span>
             <h2 className="section-title">
               QUESTS &amp; <span className="text-red">PROJECTS</span>
             </h2>

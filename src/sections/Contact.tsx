@@ -82,9 +82,6 @@ export default function Contact() {
       <div className="section-shell">
         <div className="section-header-row">
           <div>
-            <span className="section-kicker kicker-on-dark">
-              06 // CO-OP &amp; COLLABORATION
-            </span>
             <h2 className="section-title title-on-dark">
               LET&apos;S <span className="text-red">BUILD TOGETHER</span>
             </h2>
@@ -217,11 +214,8 @@ export default function Contact() {
         </div>
 
         <footer className="editorial-footer">
-          <span className="footer-brand">
-            SHIV<span className="text-red">.EXE</span>
-          </span>
+          <span className="footer-brand">SHIV</span>
           <p>DESIGNED &amp; BUILT BY SHIV NANDH SUNIL · GAME &amp; AR DEVELOPER</p>
-          <span>© 2026</span>
         </footer>
       </div>
     </section>

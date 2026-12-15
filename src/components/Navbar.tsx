@@ -32,11 +32,9 @@ export default function Navbar({ activeSection }: NavbarProps) {
 
       <header className="site-header">
         <div className="header-inner">
-          <a href="#home" className="brand-mark" aria-label="SHIV.EXE Home">
+          <a href="#home" className="brand-mark" aria-label="SHIV Home">
             <span className="brand-dot" aria-hidden="true" />
-            <span className="brand-text">
-              SHIV<span className="brand-accent">.EXE</span>
-            </span>
+            <span className="brand-text">SHIV</span>
             <span className="brand-tag">GAME // AR</span>
           </a>
 

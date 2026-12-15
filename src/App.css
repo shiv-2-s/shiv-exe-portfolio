@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SHIV.EXE — Swiss-Editorial Kinetic Game & AR Portfolio Stylesheet
+   SHIV — Swiss-Editorial Kinetic Game & AR Portfolio Stylesheet
    ========================================================================== */
 
 .portfolio-app {
@@ -481,7 +481,6 @@
 }
 
 .deck-photo-img {
-  filter: grayscale(100%) contrast(1.16) brightness(0.95);
   object-position: center top;
 }
 
@@ -844,7 +843,6 @@
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  filter: grayscale(100%) contrast(1.1);
 }
 
 .dossier-portrait-tag {

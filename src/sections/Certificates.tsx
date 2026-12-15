@@ -8,7 +8,6 @@ export default function Certificates() {
       <div className="section-shell">
         <div className="section-header-row">
           <div>
-            <span className="section-kicker">05 // VERIFIED ACHIEVEMENTS</span>
             <h2 className="section-title">
               CREDENTIAL <span className="text-red">ARCHIVE</span>
             </h2>

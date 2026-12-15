@@ -1,5 +1,5 @@
 
-name: Deploy SHIV.EXE to GitHub Pages
+name: Deploy SHIV to GitHub Pages
 
 on:
   push:

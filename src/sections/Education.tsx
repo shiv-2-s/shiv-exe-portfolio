@@ -78,7 +78,6 @@ export default function Education() {
       <div className="section-shell">
         <div className="section-header-row">
           <div>
-            <span className="section-kicker">04 // CAREER &amp; ACADEMICS</span>
             <h2 className="section-title">
               EDUCATION <span className="text-red">&amp; EXPERIENCE</span>
             </h2>

@@ -95,7 +95,7 @@ export type CertificateItem = {
 const BASE = import.meta.env.BASE_URL;
 
 export const PROFILE = {
-  brand: "SHIV.EXE",
+  brand: "SHIV",
   fullName: "SHIV NANDH SUNIL",
   roleTitle: "GAME & AR DEVELOPER",
   degree: "MCA · RAJAGIRI COLLEGE",

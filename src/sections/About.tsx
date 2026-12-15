@@ -46,7 +46,6 @@ export default function About() {
       <div className="section-shell">
         <div className="section-header-row">
           <div>
-            <span className="section-kicker">01 // PLAYER PROFILE</span>
             <h2 className="section-title">
               ABOUT <span className="text-red">THE DEV</span>
             </h2>
@@ -68,7 +67,7 @@ export default function About() {
           >
             <div className="dossier-topbar">
               <span>
-                <Terminal size={14} /> PLAYER_01.EXE
+                <Terminal size={14} /> PLAYER_01
               </span>
               <span className="dossier-live-badge">ACTIVE</span>
             </div>

@@ -30,7 +30,6 @@ export default function Skills() {
       <div className="section-shell">
         <div className="section-header-row">
           <div>
-            <span className="section-kicker">02 // ENGINE &amp; TECH LOADOUT</span>
             <h2 className="section-title">
               TECH <span className="text-red">ARSENAL</span>
             </h2>
